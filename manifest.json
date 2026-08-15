@@ -3,8 +3,11 @@
   "name": "Auto-Skip YouTube Ads",
   "version": "1.0",
   "description": "Automatically clicks the 'Skip Ad' button on YouTube the moment it becomes available.",
-  "permissions": ["storage"],
+  "permissions": ["storage", "debugger"],
   "host_permissions": ["*://*.youtube.com/*"],
+  "background": {
+    "service_worker": "background.js"
+  },
   "action": {
     "default_popup": "popup.html"
   },
