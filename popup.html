@@ -7,38 +7,48 @@
 </head>
 <body>
     <div class="container">
-        <!-- Header Section -->
+        <!-- Header -->
         <div class="header">
-            <div class="icon-bg">
-                <svg viewBox="0 0 24 24" fill="currentColor" class="logo">
-                    <path d="M8 5v14l11-7z"/>
-                    <path d="M19 5h2v14h-2z" />
-                </svg>
+            <div class="brand">
+                <div class="icon-bg">
+                    <svg viewBox="0 0 24 24" fill="currentColor" class="logo" aria-hidden="true">
+                        <path d="M8 5v14l11-7z"/>
+                        <path d="M19 5h2v14h-2z" />
+                    </svg>
+                </div>
+                <h2>Ad Auto-Skipper</h2>
             </div>
-            <h2>Ad Auto-Skipper</h2>
+            <span class="status-pill" id="statusPill">
+                <span class="status-dot"></span>
+                <span id="statusText">Active</span>
+            </span>
         </div>
-        
-        <hr class="divider">
 
-        <!-- Settings Section -->
+        <div class="stripe" aria-hidden="true"></div>
+
+        <!-- Settings -->
         <div class="setting-row">
             <div class="setting-info">
                 <span class="setting-title">Enable Skipper</span>
-                <span class="setting-desc">Auto-click skip buttons</span>
+                <span class="setting-desc">Fast Forwards Ads</span>
             </div>
             <label class="switch">
-                <input type="checkbox" id="toggleSwitch" checked>
+                <input type="checkbox" id="toggleSwitch" checked aria-label="Enable Ad Auto-Skipper">
                 <span class="slider round"></span>
             </label>
         </div>
 
-        <!-- Statistics Section -->
+        <!-- Statistics -->
         <div class="stats-card">
-            <span class="stats-label">TOTAL ADS SKIPPED</span>
-            <div class="stats-number" id="countDisplay">0</div>
+            <span class="stats-label">Total ads skipped</span>
+            <div class="stats-number" id="countDisplay" aria-live="polite">0</div>
+            <span class="stats-sub" id="timeSaved">≈ 0s saved</span>
+            
+            <!-- NEW: Reset Button -->
+            <button id="resetButton" class="reset-btn">Reset Counter</button>
         </div>
     </div>
-    
+
     <script src="popup.js"></script>
 </body>
 </html>
